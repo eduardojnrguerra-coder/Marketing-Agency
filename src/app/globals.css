@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 72 20% 96%;
+  --foreground: 120 7% 9%;
+  --card: 0 0% 100%;
+  --card-foreground: 120 7% 9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 120 7% 9%;
+  --primary: 161 71% 32%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 189 88% 40%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 70 16% 90%;
+  --muted-foreground: 120 4% 38%;
+  --accent: 342 83% 56%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 70 14% 84%;
+  --input: 70 14% 84%;
+  --ring: 161 71% 32%;
+}
+
+.dark {
+  --background: 105 12% 7%;
+  --foreground: 66 24% 94%;
+  --card: 100 11% 10%;
+  --card-foreground: 66 24% 94%;
+  --popover: 100 11% 10%;
+  --popover-foreground: 66 24% 94%;
+  --primary: 161 62% 45%;
+  --primary-foreground: 120 8% 8%;
+  --secondary: 188 78% 47%;
+  --secondary-foreground: 120 8% 8%;
+  --muted: 96 11% 16%;
+  --muted-foreground: 72 11% 68%;
+  --accent: 342 75% 58%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 62% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 92 11% 19%;
+  --input: 92 11% 19%;
+  --ring: 161 62% 45%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(26, 156, 114, 0.12), transparent 28%),
+    radial-gradient(circle at 92% 8%, rgba(222, 42, 104, 0.11), transparent 24%),
+    hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-feature-settings: "rlig" 1, "calt" 1;
+  letter-spacing: 0;
+}
+
+::selection {
+  background: rgba(26, 156, 114, 0.22);
+}
+
+.glass-panel {
+  background: color-mix(in srgb, hsl(var(--card)) 86%, transparent);
+  backdrop-filter: blur(18px);
+}
+
+.focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+}
+
+.executive-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 1024px) {
+  .executive-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .executive-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
